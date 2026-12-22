@@ -117,7 +117,7 @@ export default function StudentFeedbackPage() {
           Share Your Feedback
         </h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Your thoughts help us make Kuntal Academy even better for every student.
+          Your thoughts help us make Sahitya Bhavan even better for every student.
         </p>
       </div>
 
@@ -225,7 +225,7 @@ export default function StudentFeedbackPage() {
                 onChange={(e) => setAllowPublic(e.target.checked)}
               />
               <span>
-                Allow Kuntal Academy to show my feedback (first name and class only) on the website.
+                Allow Sahitya Bhavan to show my feedback (first name and class only) on the website.
               </span>
             </label>
 

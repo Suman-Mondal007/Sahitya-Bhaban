@@ -19,7 +19,7 @@ export default function NotFoundPage() {
           <div className="mt-7">
             <Link to="/">
               <Button icon={ArrowLeft} fullWidth>
-                Back to Kuntal Academy
+                Back to Sahitya Bhavan
               </Button>
             </Link>
           </div>

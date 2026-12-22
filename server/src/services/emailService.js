@@ -32,8 +32,8 @@ function buildOtpHtml({ otp, purpose }) {
   const isReset = purpose === 'reset_password';
   const heading = isReset ? 'Password Reset Verification' : 'Verify Your Email Address';
   const subtitle = isReset
-    ? `Use the verification code below to reset your ${env.appName} student password.`
-    : `Welcome to ${env.appName}! Enter the verification code below to complete your student registration.`;
+    ? 'Use the verification code below to reset your Sahitya Bhavan student password.'
+    : 'Welcome to Sahitya Bhavan! Enter the verification code below to complete your student registration.';
 
   return `
 <!DOCTYPE html>
@@ -41,7 +41,7 @@ function buildOtpHtml({ otp, purpose }) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${heading} — ${env.appName}</title>
+  <title>${heading} — Sahitya Bhavan</title>
 </head>
 <body style="margin:0;padding:0;background-color:#EEF5FF;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1E293B;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px;">
@@ -51,7 +51,7 @@ function buildOtpHtml({ otp, purpose }) {
           <tr>
             <td style="background:linear-gradient(135deg,#3B82F6 0%,#2563EB 60%,#4F46E5 100%);padding:28px 32px;text-align:center;">
               <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#DBEAFE;">Classes 1 to 12 Coaching</p>
-              <h1 style="margin:8px 0 0;font-size:26px;font-weight:700;color:#FFFFFF;font-family:Georgia,serif;">${env.appName}</h1>
+              <h1 style="margin:8px 0 0;font-size:26px;font-weight:700;color:#FFFFFF;font-family:Georgia,serif;">Sahitya Bhavan</h1>
             </td>
           </tr>
           <tr>
@@ -72,7 +72,7 @@ function buildOtpHtml({ otp, purpose }) {
           </tr>
           <tr>
             <td style="background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:18px 32px;text-align:center;">
-              <p style="margin:0;font-size:12px;color:#94A3B8;">&copy; ${new Date().getFullYear()} ${env.appName} &middot; Concept-Based Learning for Classes 1–12</p>
+              <p style="margin:0;font-size:12px;color:#94A3B8;">&copy; ${new Date().getFullYear()} Sahitya Bhavan &middot; Concept-Based Learning for Classes 1–12</p>
             </td>
           </tr>
         </table>
@@ -91,8 +91,8 @@ function buildStatusHtml({ studentName, status }) {
     ? 'Your Admission Request is Approved!'
     : 'Update on Your Admission Request';
   const body = isApproved
-    ? `Congratulations, <strong>${studentName}</strong>! Your ${env.appName} student registration has been approved by the teacher. You can now log in to your Student Portal anytime.`
-    : `Hello <strong>${studentName}</strong>, thank you for applying to ${env.appName}. Unfortunately, your admission request could not be approved at this time. Please reach out to the teacher for further guidance.`;
+    ? `Congratulations, <strong>${studentName}</strong>! Your Sahitya Bhavan student registration has been approved by the teacher. You can now log in to your Student Portal anytime.`
+    : `Hello <strong>${studentName}</strong>, thank you for applying to Sahitya Bhavan. Unfortunately, your admission request could not be approved at this time. Please reach out to the teacher for further guidance.`;
 
   return `
 <!DOCTYPE html>
@@ -105,7 +105,7 @@ function buildStatusHtml({ studentName, status }) {
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background-color:#FFFFFF;border-radius:20px;border:1px solid #DBEAFE;overflow:hidden;">
           <tr>
             <td style="background:linear-gradient(135deg,#3B82F6 0%,#2563EB 100%);padding:24px 32px;text-align:center;">
-              <h1 style="margin:0;font-size:24px;color:#FFFFFF;font-family:Georgia,serif;">${env.appName}</h1>
+              <h1 style="margin:0;font-size:24px;color:#FFFFFF;font-family:Georgia,serif;">Sahitya Bhavan</h1>
             </td>
           </tr>
           <tr>
@@ -134,14 +134,14 @@ export async function sendOtpEmail({ to, otp, purpose = 'signup' }) {
   const transporter = createTransporter();
   const subject =
     purpose === 'reset_password'
-      ? `${env.appName} — Password Reset Code`
-      : `${env.appName} — Email Verification Code`;
+      ? 'Sahitya Bhavan — Password Reset Code'
+      : 'Sahitya Bhavan — Email Verification Code';
 
   const mailOptions = {
     from: env.smtp.from,
     to,
     subject,
-    text: `Your ${env.appName} verification code is ${otp}. It expires in 5 minutes.`,
+    text: `Your Sahitya Bhavan verification code is ${otp}. It expires in 5 minutes.`,
     html: buildOtpHtml({ otp, purpose }),
   };
 
@@ -174,8 +174,8 @@ export async function sendStudentStatusEmail({ to, studentName, status }) {
       to,
       subject:
         status === 'approved'
-          ? `${env.appName} — Admission Approved`
-          : `${env.appName} — Admission Status Update`,
+          ? 'Sahitya Bhavan — Admission Approved'
+          : 'Sahitya Bhavan — Admission Status Update',
       html: buildStatusHtml({ studentName, status }),
     });
   } catch (error) {
@@ -214,7 +214,7 @@ export async function sendPortalNotificationEmail({
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background-color:#FFFFFF;border-radius:20px;border:1px solid #DBEAFE;overflow:hidden;">
           <tr>
             <td style="background:linear-gradient(135deg,#3B82F6 0%,#2563EB 100%);padding:22px 28px;text-align:center;">
-              <h1 style="margin:0;font-size:22px;color:#FFFFFF;font-family:Georgia,serif;">${env.appName}</h1>
+              <h1 style="margin:0;font-size:22px;color:#FFFFFF;font-family:Georgia,serif;">Sahitya Bhavan</h1>
             </td>
           </tr>
           <tr>

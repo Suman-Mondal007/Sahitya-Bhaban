@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FONT_SIZE_KEY, THEME_KEY } from '../config/appKeys';
 
+const THEME_KEY = 'sb_theme';
+const FONT_SIZE_KEY = 'sb_font_size';
 const VALID_THEMES = ['light', 'dark', 'system'];
 const VALID_SIZES = [14, 16, 18];
 

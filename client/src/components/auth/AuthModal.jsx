@@ -103,7 +103,7 @@ export default function AuthModal({ isOpen, onClose, initialView = 'choice' }) {
   const handleStudentSubmit = async (values) => {
     try {
       await loginStudent(values);
-      toast.success('Welcome back to Kuntal Academy!');
+      toast.success('Welcome back to Sahitya Bhavan!');
       onClose?.();
       navigate('/student');
     } catch (error) {
@@ -201,7 +201,7 @@ export default function AuthModal({ isOpen, onClose, initialView = 'choice' }) {
 
   const titles = {
     choice: {
-      title: 'Welcome to Kuntal Academy',
+      title: 'Welcome to Sahitya Bhavan',
       subtitle: 'Choose how you would like to continue.',
     },
     student: {

@@ -1,6 +1,5 @@
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
-import { env } from '../config/env.js';
 import { Otp } from '../models/Otp.js';
 import { Student } from '../models/Student.js';
 import { Teacher } from '../models/Teacher.js';
@@ -228,7 +227,7 @@ export const loginStudent = asyncHandler(async (req, res) => {
 
   return sendSuccess(res, {
     statusCode: 200,
-    message: `Welcome back to ${env.appName}!`,
+    message: 'Welcome back to Sahitya Bhavan!',
     data: {
       role: 'student',
       user: safeStudent,

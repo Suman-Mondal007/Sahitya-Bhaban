@@ -321,14 +321,14 @@ export default function LandingPage() {
           </motion.div>
         </section>
 
-        {/* WHY KUNTAL ACADEMY & TESTIMONIALS */}
+        {/* WHY SAHITYA BHAVAN & TESTIMONIALS */}
         <section id="why-us" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <motion.div {...fadeUp(0)} className="mx-auto mb-10 max-w-2xl text-center">
             <Badge variant="primary" className="mb-3">
               Trusted by Parents &amp; Students
             </Badge>
             <h2 className="font-serif text-3xl font-bold text-slate-800 sm:text-4xl">
-              Why Families Choose Kuntal Academy
+              Why Families Choose Sahitya Bhavan
             </h2>
             <p className="mt-3 text-sm text-slate-600 sm:text-base">
               Calm guidance, disciplined writing practice, and genuine care for every learner from
@@ -337,7 +337,7 @@ export default function LandingPage() {
           </motion.div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {teacherProfile.whyKuntalAcademy.map((item, idx) => (
+            {teacherProfile.whySahityaBhavan.map((item, idx) => (
               <motion.div
                 key={item.author}
                 {...fadeUp(idx * 0.08)}
@@ -387,7 +387,7 @@ export default function LandingPage() {
                     Ready to begin a calmer, clearer learning journey?
                   </h2>
                   <p className="text-sm text-blue-100 sm:text-base">
-                    Create your student profile in minutes or sign in to access your Kuntal Academy
+                    Create your student profile in minutes or sign in to access your Sahitya Bhavan
                     portal.
                   </p>
                 </div>
@@ -467,7 +467,7 @@ export default function LandingPage() {
           </div>
 
           <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-200/70 pt-6 text-xs text-slate-500 sm:flex-row">
-            <p>&copy; {new Date().getFullYear()} Kuntal Academy. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} Sahitya Bhavan. All rights reserved.</p>
             <p>Crafted for focused learning &middot; Classes 1 to 12</p>
           </div>
         </div>

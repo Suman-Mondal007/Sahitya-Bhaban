@@ -1,6 +1,5 @@
 import crypto from 'crypto';
 import { z } from 'zod';
-import { env } from '../config/env.js';
 import { MonthlyFee } from '../models/MonthlyFee.js';
 import { Notification } from '../models/Notification.js';
 import { PaymentProof } from '../models/PaymentProof.js';
@@ -39,7 +38,7 @@ export const updatePaymentSettingsSchema = z.object({
     })
     .optional()
     .default(''),
-  payeeName: z.string().trim().min(2).max(120).optional().default('Kuntal Academy'),
+  payeeName: z.string().trim().min(2).max(120).optional().default('Sahitya Bhavan'),
   instructions: z.string().trim().max(1000).optional().default(''),
   monthlyFeeByClass: z.preprocess(
     parseJsonRecord,
@@ -119,7 +118,7 @@ function formatMonthLabel(monthKey) {
 }
 
 function makeReceiptNo() {
-  return `${env.receiptPrefix}-${new Date().getFullYear()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+  return `SB-${new Date().getFullYear()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
 }
 
 async function getOrCreateSettings() {
@@ -164,7 +163,7 @@ function serializeSettings(settings) {
   }
   return {
     upiId: settings.upiId || '',
-    payeeName: settings.payeeName || 'Kuntal Academy',
+    payeeName: settings.payeeName || 'Sahitya Bhavan',
     qrImage: settings.qrImage || { url: '', publicId: '' },
     instructions: settings.instructions || '',
     monthlyFeeByClass: feeObj,
@@ -802,7 +801,7 @@ export const sendMonthlyFeeReminders = asyncHandler(async (req, res) => {
           void sendPortalNotificationEmail({
             to: r.student.email,
             studentName: r.student.name,
-            subject: `${env.appName} — Fee Reminder (${formatMonthLabel(month)})`,
+            subject: `Sahitya Bhavan — Fee Reminder (${formatMonthLabel(month)})`,
             heading: `Fee Reminder for ${formatMonthLabel(month)}`,
             body: `Your monthly fee of <strong>₹${Math.max(0, r.amount - r.paidAmount)}</strong> is pending. Please upload your payment screenshot in the Student Portal.`,
             ctaPath: '/student/fees',

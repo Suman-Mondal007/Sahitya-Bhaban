@@ -105,8 +105,6 @@ const QUICK_ACTIONS = [
   },
 ];
 
-import { STUDENT_TODOS_KEY_PREFIX } from '../../config/appKeys';
-
 const TODO_FILTERS = [
   { id: 'all', label: 'All' },
   { id: 'active', label: 'Active' },
@@ -135,7 +133,7 @@ export default function StudentDashboard() {
   const [noticesError, setNoticesError] = useState(false);
 
   // Personal Study To-Do List state
-  const todoStorageKey = `${STUDENT_TODOS_KEY_PREFIX}${user?._id || user?.id || user?.email || 'guest'}`;
+  const todoStorageKey = `sb_student_todos_${user?._id || user?.id || user?.email || 'guest'}`;
   const [todos, setTodos] = useState(() => loadTodos(todoStorageKey));
   const [todoInput, setTodoInput] = useState('');
   const [todoFilter, setTodoFilter] = useState('all');
@@ -363,7 +361,7 @@ export default function StudentDashboard() {
                   {clock.greeting}, {firstName}
                 </h1>
                 <p className="mt-1 text-sm text-slate-600">
-                  Enrolled at Kuntal Academy under {teacherProfile.name}.
+                  Enrolled at Sahitya Bhavan under {teacherProfile.name}.
                 </p>
               </div>
             </div>
@@ -493,7 +491,7 @@ export default function StudentDashboard() {
                       )}
                     </div>
                     <p className="mt-0.5 text-xs text-slate-500">
-                      Announcements from Kuntal Academy.
+                      Announcements from Sahitya Bhavan.
                     </p>
                   </div>
                 </div>

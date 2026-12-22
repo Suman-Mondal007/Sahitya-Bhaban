@@ -123,7 +123,7 @@ export default function StudentPortal() {
                     Welcome, {user.name}
                   </h1>
                   <p className="mt-1 text-sm text-slate-600">
-                    You are enrolled at Kuntal Academy under {teacherProfile.name}.
+                    You are enrolled at Sahitya Bhavan under {teacherProfile.name}.
                   </p>
                 </div>
               </div>

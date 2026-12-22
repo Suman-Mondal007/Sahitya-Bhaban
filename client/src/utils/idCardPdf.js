@@ -5,7 +5,7 @@ import { resolveAssetUrl } from '../services/api';
 
 function getInitials(name = '') {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'KA';
+  if (parts.length === 0) return 'SB';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
@@ -56,7 +56,7 @@ function sanitizeFilenamePart(name = 'Student') {
 export async function generateStudentIdCardPdf(student) {
   const year = new Date().getFullYear();
   const idSuffix = String(student._id || '00000').slice(-5).toUpperCase();
-  const idNumber = `KA-${year}-${idSuffix}`;
+  const idNumber = `SB-${year}-${idSuffix}`;
   const academicYear = getAcademicYear();
 
   const doc = new jsPDF({
@@ -76,7 +76,7 @@ export async function generateStudentIdCardPdf(student) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
   doc.setTextColor(30, 41, 59);
-  doc.text('KUNTAL ACADEMY — DIGITAL STUDENT ID CARD', pageW / 2, 26, { align: 'center' });
+  doc.text('SAHITYA BHAVAN — DIGITAL STUDENT ID CARD', pageW / 2, 26, { align: 'center' });
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(100, 116, 139);
@@ -130,13 +130,13 @@ export async function generateStudentIdCardPdf(student) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7);
   doc.setTextColor(37, 99, 235);
-  doc.text('KA', cardX + 7.75, frontY + 7.9, { align: 'center' });
+  doc.text('SB', cardX + 7.75, frontY + 7.9, { align: 'center' });
 
   // Brand name
   doc.setFont('times', 'bold');
   doc.setFontSize(12);
   doc.setTextColor(255, 255, 255);
-  doc.text('KUNTAL ACADEMY', cardX + 14, frontY + 7.3);
+  doc.text('SAHITYA BHAVAN', cardX + 14, frontY + 7.3);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(5.5);
   doc.setTextColor(219, 234, 254);
@@ -291,10 +291,10 @@ export async function generateStudentIdCardPdf(student) {
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(6);
   doc.setTextColor(30, 64, 175);
-  doc.text('If found, please return to Kuntal Academy.', cardX + cardW / 2, backY + cardH - 3.3, {
+  doc.text('If found, please return to Sahitya Bhavan.', cardX + cardW / 2, backY + cardH - 3.3, {
     align: 'center',
   });
 
   const safeName = sanitizeFilenamePart(student.name);
-  doc.save(`KuntalAcademy_ID_${safeName}.pdf`);
+  doc.save(`SahityaBhavan_ID_${safeName}.pdf`);
 }

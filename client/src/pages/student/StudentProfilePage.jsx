@@ -234,7 +234,7 @@ export default function StudentProfilePage() {
       await generateStudentIdCardPdf({
         ...user,
         mentorName: teacherProfile.name,
-        instituteName: 'Kuntal Academy',
+        instituteName: 'Sahitya Bhavan',
         profilePhotoUrl: photoDataUrl || resolvedPhotoUrl || '',
         photoDataUrl,
       });
@@ -313,7 +313,7 @@ export default function StudentProfilePage() {
                     {user.name}
                   </h1>
                   <p className="text-sm text-slate-600">
-                    Student at Kuntal Academy &middot; Mentored by {teacherProfile.name}
+                    Student at Sahitya Bhavan &middot; Mentored by {teacherProfile.name}
                   </p>
                 </div>
               </div>

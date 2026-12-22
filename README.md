@@ -1,6 +1,6 @@
-# Kuntal Academy
+# Sahitya Bhavan
 
-A modern, light-blue glassmorphism MERN platform for **Kuntal Academy**, a personalised coaching and tutoring institute for students from **Class 1 to Class 10**.
+A modern, light-blue glassmorphism MERN platform for **Sahitya Bhavan**, a personalised coaching and tutoring institute for students from **Class 1 to Class 10**.
 
 ---
 
@@ -16,7 +16,7 @@ A modern, light-blue glassmorphism MERN platform for **Kuntal Academy**, a perso
 ## Monorepo Layout
 
 ```text
-Kuntal Academy/
+Sahitya Bhaban/
 ├── client/                  # React + Vite frontend
 │   ├── public/
 │   │   ├── favicon.svg
@@ -72,16 +72,9 @@ cp .env.example .env
 ```
 
 Edit `server/.env`:
-- Set `APP_NAME` (default: `Kuntal Academy`)
-- Set `PORT` (default: `5001`)
-- Set `MONGO_URI` with its own database name (e.g. `mongodb://127.0.0.1:27017/kuntal_academy`)
-- Set a strong random `JWT_SECRET` (required, minimum 32 characters; server exits if missing or shorter)
-- Set `JWT_ISSUER` and `JWT_AUDIENCE` (default: `kuntal-academy`)
-- Set `COOKIE_PREFIX` (default: `ka_`) and `COOKIE_NAME` (default: `ka_token`)
-- Set `RECEIPT_PREFIX` (default: `KA`)
-- Set `CLIENT_URL` (default: `http://localhost:5174`)
+- Set `MONGO_URI` (e.g. `mongodb://127.0.0.1:27017/sahitya_bhavan`)
+- Set a strong random `JWT_SECRET`
 - Configure SMTP credentials (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`)
-- Configure `CLOUDINARY_FOLDER` (default: `kuntal-academy`)
 - Optionally customize `TEACHER_DEFAULT_USERNAME` and `TEACHER_DEFAULT_PASSWORD` (default: `teacher` / `teacher`, seeded automatically on first server start)
 
 ### 2. Configure Frontend Environment
@@ -93,9 +86,7 @@ cp .env.example .env
 
 Verify `client/.env`:
 ```env
-VITE_API_URL=/api
-VITE_DEV_PORT=5174
-VITE_API_PROXY_TARGET=http://localhost:5001
+VITE_API_URL=http://localhost:5000/api
 ```
 
 ### 3. Install Dependencies
@@ -119,7 +110,7 @@ cd client
 npm run dev
 ```
 
-Open **http://localhost:5174** in your browser.
+Open **http://localhost:5173** in your browser.
 
 ---
 
@@ -130,7 +121,7 @@ Google no longer permits regular Gmail account passwords for third-party SMTP cl
 1. Sign in to your Google Account at **https://myaccount.google.com/**.
 2. Go to **Security** -> enable **2-Step Verification** (required before App Passwords become available).
 3. After enabling 2-Step Verification, visit **https://myaccount.google.com/apppasswords** (or search **"App passwords"** inside Google Account search).
-4. Enter an app name such as **Kuntal Academy** and click **Create**.
+4. Enter an app name such as **Sahitya Bhavan** and click **Create**.
 5. Google will display a **16-character password** (e.g., `abcd efgh ijkl mnop`). Copy it without spaces.
 6. Update `server/.env`:
    ```env
@@ -138,7 +129,7 @@ Google no longer permits regular Gmail account passwords for third-party SMTP cl
    SMTP_PORT=587
    SMTP_USER=your_gmail_address@gmail.com
    SMTP_PASS=abcdefghijklmnop
-   EMAIL_FROM="Kuntal Academy <your_gmail_address@gmail.com>"
+   EMAIL_FROM="Sahitya Bhavan <your_gmail_address@gmail.com>"
    ```
 
 > **Development Note:** When `SMTP_USER` / `SMTP_PASS` are left blank in `NODE_ENV=development`, the server uses Nodemailer's JSON transport fallback and prints the generated OTP in the backend console so you can still test the full registration and password-reset flows locally.
@@ -191,7 +182,7 @@ All uploaded files (student profile photos, doubt images & audio notes, study no
    CLOUDINARY_CLOUD_NAME=your_cloud_name
    CLOUDINARY_API_KEY=your_api_key
    CLOUDINARY_API_SECRET=your_api_secret
-   CLOUDINARY_FOLDER=kuntal-academy
+   CLOUDINARY_FOLDER=sahitya-bhavan
    ```
    > **Security:** Never put `CLOUDINARY_API_SECRET` in `client/.env` or expose it in frontend code.
 

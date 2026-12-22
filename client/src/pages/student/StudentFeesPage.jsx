@@ -299,7 +299,7 @@ export default function StudentFeesPage() {
     if (!paymentInfo?.upiId || selectedTotal <= 0) return '';
     const tn = `Fees ${selectedMonths.map((m) => formatMonthShort(m.month)).join(', ')}`;
     return `upi://pay?pa=${encodeURIComponent(paymentInfo.upiId)}&pn=${encodeURIComponent(
-      paymentInfo.payeeName || 'Kuntal Academy'
+      paymentInfo.payeeName || 'Sahitya Bhavan'
     )}&am=${encodeURIComponent(String(selectedTotal))}&cu=INR&tn=${encodeURIComponent(tn)}`;
   }, [paymentInfo, selectedTotal, selectedMonths]);
 
@@ -313,7 +313,7 @@ export default function StudentFeesPage() {
     if (!qrRawUrl) return;
     const a = document.createElement('a');
     a.href = qrRawUrl;
-    a.download = 'KuntalAcademy_UPI_QR.png';
+    a.download = 'SahityaBhavan_UPI_QR.png';
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.click();
@@ -379,7 +379,7 @@ export default function StudentFeesPage() {
       payment: {
         amount: proof.approvedAmount || proof.amount,
         method: 'upi',
-        receiptNumber: proof.receiptNo || 'KA-RECEIPT',
+        receiptNumber: proof.receiptNo || 'SB-RECEIPT',
         paidAt: proof.reviewedAt || proof.createdAt,
       },
       studentName: user?.name,
@@ -766,7 +766,7 @@ export default function StudentFeesPage() {
               <div className="space-y-4 text-center">
                 <div className="rounded-2xl bg-gradient-to-br from-blue-50/80 to-white p-4 dark:from-slate-800 dark:to-slate-900">
                   <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                    {paymentInfo.payeeName || 'Kuntal Academy'}
+                    {paymentInfo.payeeName || 'Sahitya Bhavan'}
                   </p>
                   <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
                     Pay ₹{selectedTotal.toLocaleString('en-IN')} for{' '}

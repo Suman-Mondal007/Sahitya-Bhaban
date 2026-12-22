@@ -329,7 +329,7 @@ export default function StudentSignupPage() {
             Student Admission Form
           </Badge>
           <h1 className="font-serif text-2xl font-bold text-slate-800 sm:text-4xl">
-            Join Kuntal Academy
+            Join Sahitya Bhavan
           </h1>
           <p className="mt-2 text-sm text-slate-600">
             Complete the 3 quick steps below. Your details will be reviewed by the teacher.

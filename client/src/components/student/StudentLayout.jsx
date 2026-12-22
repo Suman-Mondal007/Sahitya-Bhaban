@@ -502,7 +502,7 @@ export default function StudentLayout() {
         onConfirm={handleConfirmLogout}
         loading={loggingOut}
         variant="danger"
-        title="Log out of Kuntal Academy?"
+        title="Log out of Sahitya Bhavan?"
         description="You will be returned to the home page and need to sign in again to access your portal."
         confirmLabel="Logout"
         cancelLabel="Stay signed in"

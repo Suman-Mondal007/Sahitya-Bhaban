@@ -1,5 +1,4 @@
 import crypto from 'crypto';
-import { env } from '../config/env.js';
 import { Attendance } from '../models/Attendance.js';
 import { ChangeRequest } from '../models/ChangeRequest.js';
 import { Doubt } from '../models/Doubt.js';
@@ -180,7 +179,7 @@ export const replyTeacherDoubt = asyncHandler(async (req, res) => {
       void sendPortalNotificationEmail({
         to: doubt.student.email,
         studentName: doubt.student.name,
-        subject: `${env.appName} — Reply to your doubt: ${doubt.title}`,
+        subject: `Sahitya Bhavan — Reply to your doubt: ${doubt.title}`,
         heading: 'Your teacher replied to your doubt',
         body: `Subject: <strong>${doubt.subject}</strong><br/>${text ? text.slice(0, 240) : 'A voice/image explanation has been attached.'}`,
         ctaPath: '/student/doubts',
@@ -291,7 +290,7 @@ export const createTeacherNotice = asyncHandler(async (req, res) => {
           void sendPortalNotificationEmail({
             to: s.email,
             studentName: s.name,
-            subject: `${env.appName} Notice: ${title}`,
+            subject: `Sahitya Bhavan Notice: ${title}`,
             heading: title,
             body: content.slice(0, 500),
             ctaPath: '/student/notices',
@@ -877,7 +876,7 @@ export const recordTeacherFeePayment = asyncHandler(async (req, res) => {
     throw new AppError(`Payment exceeds remaining due of ₹${remaining}.`, 400);
   }
 
-  const receiptNumber = `${env.receiptPrefix}-${new Date().getFullYear()}-${crypto
+  const receiptNumber = `SB-${new Date().getFullYear()}-${crypto
     .randomBytes(3)
     .toString('hex')
     .toUpperCase()}`;
@@ -934,7 +933,7 @@ export const sendFeeReminder = asyncHandler(async (req, res) => {
   void sendPortalNotificationEmail({
     to: record.student.email,
     studentName: record.student.name,
-    subject: `${env.appName} — Fee Reminder (${record.title})`,
+    subject: `Sahitya Bhavan — Fee Reminder (${record.title})`,
     heading: `Fee Reminder: ₹${due} Pending`,
     body: `This is a gentle reminder regarding <strong>${record.title}</strong>. Remaining amount due: <strong>₹${due}</strong> (Due date: ${new Date(record.dueDate).toLocaleDateString('en-IN')}).`,
     ctaPath: '/student/fees',

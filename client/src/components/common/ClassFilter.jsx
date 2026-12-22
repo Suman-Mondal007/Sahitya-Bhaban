@@ -1,7 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { cn } from '../../utils/cn';
 import { CLASS_FILTER_VALUES } from '../../config/classes';
-import { prefixedKey } from '../../config/appKeys';
 
 /**
  * Reusable ClassFilter component (chips or dropdown).
@@ -16,7 +15,6 @@ export default function ClassFilter({
   className = '',
 }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const namespacedStorageKey = storageKey ? prefixedKey(storageKey) : '';
 
   const resolvedValue = (() => {
     if (value !== undefined && value !== null) return String(value);
@@ -24,9 +22,9 @@ export default function ClassFilter({
       const fromUrl = searchParams.get('class');
       if (fromUrl && CLASS_FILTER_VALUES.includes(fromUrl)) return fromUrl;
     }
-    if (namespacedStorageKey) {
+    if (storageKey) {
       try {
-        const saved = sessionStorage.getItem(namespacedStorageKey);
+        const saved = sessionStorage.getItem(storageKey);
         if (saved && CLASS_FILTER_VALUES.includes(saved)) return saved;
       } catch {
         // ignore storage errors
@@ -45,9 +43,9 @@ export default function ClassFilter({
       }
       setSearchParams(updated, { replace: true });
     }
-    if (namespacedStorageKey) {
+    if (storageKey) {
       try {
-        sessionStorage.setItem(namespacedStorageKey, next);
+        sessionStorage.setItem(storageKey, next);
       } catch {
         // ignore storage errors
       }

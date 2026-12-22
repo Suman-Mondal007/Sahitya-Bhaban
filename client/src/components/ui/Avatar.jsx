@@ -11,7 +11,7 @@ const SIZES = {
 
 function getInitials(name = '') {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'KA';
+  if (parts.length === 0) return 'SB';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }

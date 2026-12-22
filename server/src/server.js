@@ -7,18 +7,15 @@ import { backfillBillingStartMonth } from './jobs/backfillBillingStartMonth.js';
 import { createApp } from './app.js';
 
 async function bootstrap() {
-  const conn = await connectDB();
+  await connectDB();
   await seedDefaultTeacher();
   await backfillBillingStartMonth();
   startCleanupCron();
   startMonthlyFeesCron();
 
-  const PORT = process.env.PORT || 5001;
   const app = createApp();
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(
-      `[${env.appName}] [Server] API running on port ${PORT} (db: "${conn.connection.name}", env: ${env.nodeEnv})`
-    );
+  app.listen(env.port, '0.0.0.0', () => {
+    console.log(`[Server] Sahitya Bhavan API running at http://0.0.0.0:${env.port} (${env.nodeEnv})`);
   });
 }
 

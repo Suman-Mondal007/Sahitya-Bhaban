@@ -15,7 +15,7 @@ const paymentSettingsSchema = new mongoose.Schema(
     payeeName: {
       type: String,
       trim: true,
-      default: 'Kuntal Academy',
+      default: 'Sahitya Bhavan',
     },
     qrImage: {
       url: { type: String, default: '' },

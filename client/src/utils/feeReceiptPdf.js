@@ -2,7 +2,7 @@ import { jsPDF } from 'jspdf';
 import { teacherProfile } from '../config/teacherProfile';
 
 /**
- * Generates a clean, printable PDF payment receipt for a Kuntal Academy fee payment.
+ * Generates a clean, printable PDF payment receipt for a Sahitya Bhavan fee payment.
  */
 export function generateFeeReceiptPdf({ record, payment, studentName, studentClass }) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
@@ -14,7 +14,7 @@ export function generateFeeReceiptPdf({ record, payment, studentName, studentCla
   doc.setFont('times', 'bold');
   doc.setFontSize(22);
   doc.setTextColor(255, 255, 255);
-  doc.text('KUNTAL ACADEMY', 20, 18);
+  doc.text('SAHITYA BHAVAN', 20, 18);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   doc.setTextColor(219, 234, 254);
@@ -111,5 +111,5 @@ export function generateFeeReceiptPdf({ record, payment, studentName, studentCla
   doc.text(`${teacherProfile.contact.phone} · ${teacherProfile.contact.email}`, 20, 274);
   doc.text('This is a computer-generated receipt.', w - 20, 274, { align: 'right' });
 
-  doc.save(`KuntalAcademy_Receipt_${payment.receiptNumber}.pdf`);
+  doc.save(`SahityaBhavan_Receipt_${payment.receiptNumber}.pdf`);
 }

@@ -130,7 +130,7 @@ export default function TeacherOverviewPage() {
                 {clock.greeting}, {teacherProfile.name.split(' ')[0]}
               </h1>
               <p className="text-sm text-slate-600">
-                Here is your daily snapshot across Kuntal Academy.
+                Here is your daily snapshot across Sahitya Bhavan.
               </p>
             </div>
           </div>
